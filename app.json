@@ -1,24 +1,30 @@
 {
   "expo": {
-    "name": "frontend",
-    "slug": "frontend",
+    "name": "Kickstake",
+    "slug": "ArenaX",
     "version": "1.0.0",
     "orientation": "portrait",
-    "icon": "./assets/images/icon.png",
+    "icon": "./assets/images/kickstake2.jpeg",
     "scheme": "frontend",
-    "userInterfaceStyle": "automatic",
+    "userInterfaceStyle": "dark",
     "ios": {
-      "icon": "./assets/expo.icon"
+      "icon": "./assets/expo.icon",
+      "infoPlist": {
+        "NSUserNotificationsUsageDescription": "KickStake sends push notifications for match updates, room codes, and wallet activity."
+      }
     },
     "android": {
       "adaptiveIcon": {
-        "backgroundColor": "#E6F4FE",
-        "foregroundImage": "./assets/images/android-icon-foreground.png",
-        "backgroundImage": "./assets/images/android-icon-background.png",
-        "monochromeImage": "./assets/images/android-icon-monochrome.png"
+        "backgroundColor": "#FFFFFF",
+        "foregroundImage": "./assets/images/kickstake2.jpeg",
+        "monochromeImage": "./assets/images/kickstake2.jpeg"
       },
       "predictiveBackGestureEnabled": false,
-      "package": "com.otfdurk.frontend"
+      "package": "com.otfdurk.frontend",
+      "permissions": [
+        "android.permission.POST_NOTIFICATIONS"
+      ],
+      "googleServicesFile": "./google-services.json"
     },
     "web": {
       "output": "static",
@@ -29,15 +35,31 @@
       [
         "expo-splash-screen",
         {
-          "backgroundColor": "#208AEF",
-          "image": "./assets/images/splash-icon.png",
+          "backgroundColor": "#050505",
+          "image": "./assets/images/kickstake2.jpeg",
           "imageWidth": 76
         }
-      ]
+      ],
+      [
+        "expo-notifications",
+        {
+          "color": "#DC2626"
+        }
+      ],
+      "expo-image",
+      "expo-video",
+      "expo-audio",
+      "expo-asset"
     ],
     "experiments": {
-      "typedRoutes": true,
-      "reactCompiler": true
-    }
+      "typedRoutes": true
+    },
+    "extra": {
+      "router": {},
+      "eas": {
+        "projectId": "a5eb0f7b-e171-4675-8e2f-d2d044bca59d"
+      }
+    },
+    "owner": "engineerdurk"
   }
 }

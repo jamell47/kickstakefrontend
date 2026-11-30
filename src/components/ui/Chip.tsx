@@ -55,7 +55,7 @@ const styles = StyleSheet.create({
     gap: 6,
     paddingHorizontal: 16,
     paddingVertical: 10,
-    borderRadius: Radius.round,
+    borderRadius: Radius.full,
     borderWidth: 1.5,
   },
   label: { fontSize: 14 },

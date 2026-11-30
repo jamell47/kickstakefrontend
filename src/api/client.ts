@@ -2,7 +2,17 @@
  * Axios client — attaches JWT, centralizes API base URL & error handling.
  */
 import axios, { AxiosError } from 'axios';
-import { useAuthStore } from '@/store/auth-store';
+
+type AuthTokenGetter = () => string | null;
+type AuthLogoutFn = () => void;
+
+let getAuthToken: AuthTokenGetter = () => null;
+let authLogout: AuthLogoutFn = () => {};
+
+export function configureAuthInterceptors(getToken: AuthTokenGetter, logout: AuthLogoutFn) {
+  getAuthToken = getToken;
+  authLogout = logout;
+}
 
 /**
  * Base URL resolution:
@@ -18,7 +28,7 @@ export const api = axios.create({
 });
 
 api.interceptors.request.use((config) => {
-  const token = useAuthStore.getState().token;
+  const token = getAuthToken();
   if (token) {
     config.headers = config.headers ?? {};
     config.headers.Authorization = `Bearer ${token}`;
@@ -30,7 +40,7 @@ api.interceptors.response.use(
   (res) => res,
   (error: AxiosError) => {
     if (error.response?.status === 401) {
-      useAuthStore.getState().logout();
+      authLogout();
     }
     return Promise.reject(error);
   }

@@ -1,25 +1,43 @@
 /**
- * Home — hero banner, featured matches (real API), user stats.
+ * Home — premium wallet-first layout, real match lobbies.
  */
-import { useCallback } from 'react';
+import { useCallback, useEffect, useState } from 'react';
 import { Pressable, StyleSheet, Text, View } from 'react-native';
 import { useRouter } from 'expo-router';
 import { useQuery, useQueryClient } from '@tanstack/react-query';
-import { LinearGradient } from 'expo-linear-gradient';
-import { Ionicons } from '@expo/vector-icons';
 import Animated, { FadeInUp } from 'react-native-reanimated';
+import { Ionicons } from '@expo/vector-icons';
 import { BrandColors, Radius } from '@/constants/theme';
 import { useTheme } from '@/hooks/use-theme';
 import { useAuthStore } from '@/store/auth-store';
 import { matchesApi } from '@/api';
 import { useSocket } from '@/hooks/use-socket';
+import { getGreeting, getTagline } from '@/lib/welcome';
 import { Screen } from '@/components/ui/Screen';
-import { MatchCard } from '@/components/match/MatchCard';
-import { Badge } from '@/components/ui/Badge';
-import { MoneyText } from '@/components/ui/MoneyText';
+import { HomeMatchCard } from '@/components/match/HomeMatchCard';
 import { EmptyState } from '@/components/ui/EmptyState';
 import { Loader } from '@/components/ui/Loader';
-import { formatKES } from '@/components/ui/MoneyText';
+import { NotificationBadge } from '@/components/ui/NotificationBadge';
+
+const TERMINAL_MATCH_STATUSES = ['COMPLETED', 'CANCELLED', 'EXPIRED', 'REFUNDED'];
+// Matches that should be hidden from the lobby/home page
+// (the user has joined them or they are already in progress)
+const HIDDEN_MATCH_STATUSES = [
+  ...TERMINAL_MATCH_STATUSES,
+  'IN_PROGRESS',
+  'PLAYING',
+  'RESULT_PENDING',
+  'RESULT_VERIFIED',
+  'RESULT_SUBMISSION',
+  'UNDER_REVIEW',
+  'DISPUTED',
+  'ROOM_SENT',      // Both players in, waiting for ready
+  'READY',          // Ready phase
+  'START_PENDING',  // Both ready, waiting for start
+  'WAITING_FOR_ROOM', // Opponent joined
+  'INVITATION_PENDING',
+  'INVITATION_ACCEPTED',
+];
 
 export default function HomeScreen() {
   const router = useRouter();
@@ -27,173 +45,308 @@ export default function HomeScreen() {
   const user = useAuthStore((s) => s.user);
   const queryClient = useQueryClient();
   const socket = useSocket();
+  const [showBalance, setShowBalance] = useState(true);
 
-  const { data, isLoading, isError, refetch } = useQuery({
-    queryKey: ['matches', 'open'],
-    queryFn: () => matchesApi.list({ status: 'OPEN' }),
+  const { data: matchesData, isLoading: matchesLoading, isError: matchesError, refetch: refetchMatches } = useQuery({
+    queryKey: ['matches', 'lobby'],
+    queryFn: () => matchesApi.list({ lobby: true }),
   });
 
-  // Realtime lobby updates → invalidate matches
   const refresh = useCallback(() => {
-    queryClient.invalidateQueries({ queryKey: ['matches'] });
+    queryClient.invalidateQueries({ queryKey: ['matches', 'lobby'] });
   }, [queryClient]);
 
-  socket.on('lobby:new', refresh);
-  socket.on('lobby:update', refresh);
+  useEffect(() => {
+    const unsubNew = socket.on('lobby:new', refresh);
+    const unsubUpdate = socket.on('lobby:update', refresh);
+    return () => {
+      unsubNew();
+      unsubUpdate();
+    };
+  }, [socket, refresh]);
 
-  const featured = data?.data.matches.slice(0, 3) ?? [];
-  const allOpen = data?.data.matches ?? [];
+  const featured = (matchesData?.data.matches ?? [])
+    .filter((m) => {
+      // Only show matches that are open for new players to join
+      // Hide matches the user has already joined
+      // Hide matches that are in progress or finished
+      if (m.joined) return false;
+      if (HIDDEN_MATCH_STATUSES.includes(m.status)) return false;
+      return true;
+    })
+    .slice(0, 5);
+
+  const balance = user?.balance ?? 0;
 
   return (
     <Screen
       header={
         <Animated.View entering={FadeInUp.duration(400)} style={styles.header}>
-          <View>
-            <Text style={[styles.greeting, { color: colors.textSecondary }]}>Welcome back</Text>
-            <Text style={[styles.username, { color: colors.text }]}>{user?.username ?? 'Player'}</Text>
+          <View style={styles.brandBlock}>
+            <Text style={styles.brandName}>KICKSTAKE</Text>
+            <Text style={styles.brandTagline}>PLAY • STAKE • WIN</Text>
           </View>
-          <Pressable onPress={() => router.push('/notifications' as never)} style={[styles.bellBtn, { backgroundColor: colors.backgroundElement }]}>
-            <Ionicons name="notifications-outline" size={20} color={colors.text} />
-          </Pressable>
+          <NotificationBadge onPress={() => router.push('/notifications' as never)} />
         </Animated.View>
       }
     >
-      {/* Hero */}
-      <LinearGradient colors={[BrandColors.royalBlue, BrandColors.navy]} start={{ x: 0, y: 0 }} end={{ x: 1, y: 1 }} style={styles.hero}>
-        <View style={styles.heroBadgeRow}>
-          <Badge label="eFootball" tone="blue" />
-          <Badge label="M-Pesa" tone="green" />
-        </View>
-        <Text style={styles.heroTitle}>Compete. Win.{'\n'}Get paid.</Text>
-        <Text style={styles.heroSubtitle}>Join eFootball matches, stake KES, and cash out real winnings via M-Pesa.</Text>
-        <Pressable onPress={() => router.push('/match/create' as never)} style={styles.heroCta}>
-          <Ionicons name="add-circle" size={20} color={BrandColors.black} />
-          <Text style={styles.heroCtaText}>Create a match</Text>
-        </Pressable>
-      </LinearGradient>
+      {/* Greeting */}
+      <View style={styles.welcomeSection}>
+        <Text style={[styles.welcomeGreeting, { color: colors.textSecondary }]}>
+          {getGreeting(user?.username)}
+        </Text>
+        <Text style={[styles.welcomeTagline, { color: colors.text }]}>
+          {getTagline()}
+        </Text>
+      </View>
 
-      {/* Stats strip */}
-      <View style={styles.statsStrip}>
-        <View style={[styles.statCard, { backgroundColor: colors.backgroundElement }]}>
-          <MoneyText amount={user?.balance ?? 0} variant="green" style={styles.statValue} />
-          <Text style={[styles.statLabel, { color: colors.textSecondary }]}>Balance</Text>
+      {/* Wallet Card */}
+      <View style={[styles.walletCard, { backgroundColor: colors.backgroundElement, borderColor: colors.border }]}>
+        <View style={styles.walletTopRow}>
+          <Text style={[styles.walletLabel, { color: colors.textSecondary }]}>AVAILABLE BALANCE</Text>
+          <Pressable
+            onPress={() => setShowBalance((prev) => !prev)}
+            style={({ pressed }) => [
+              styles.eyeButton,
+              pressed && { opacity: 0.7 },
+            ]}
+          >
+            <Ionicons
+              name={showBalance ? 'eye' : 'eye-off'}
+              size={20}
+              color={colors.textSecondary}
+            />
+          </Pressable>
         </View>
-        <View style={[styles.statCard, { backgroundColor: colors.backgroundElement }]}>
+        <Text style={[styles.walletBalance, { color: BrandColors.greenLight }]}>
+          {showBalance ? `KES ${balance.toLocaleString('en-KE')}` : 'KES ••••••'}
+        </Text>
+        <View style={styles.walletActions}>
+          <Pressable
+            onPress={() => router.push('/(tabs)/wallet' as never)}
+            style={[styles.walletBtn, { borderColor: BrandColors.greenLight }]}
+          >
+            <Text style={[styles.walletBtnText, { color: BrandColors.greenLight }]}>+ DEPOSIT</Text>
+          </Pressable>
+          <Pressable
+            onPress={() => router.push('/(tabs)/wallet' as never)}
+            style={[styles.walletBtn, { borderColor: colors.textSecondary }]}
+          >
+            <Text style={[styles.walletBtnText, { color: colors.textSecondary }]}>WITHDRAW</Text>
+          </Pressable>
+        </View>
+      </View>
+
+      {/* Create Match CTA */}
+      <View style={[styles.createCard, { backgroundColor: BrandColors.kickstakeRed }]}>
+        <View style={styles.createTextBlock}>
+          <Text style={styles.createTitle}>READY TO COMPETE?</Text>
+          <Text style={styles.createSubtitle}>Create a match and challenge another player.</Text>
+        </View>
+        <Pressable
+          onPress={() => router.push('/match/create' as never)}
+          style={({ pressed }) => [
+            styles.createBtn,
+            pressed && { opacity: 0.85, transform: [{ scale: 0.97 }] },
+          ]}
+        >
+          <Ionicons name="add" size={20} color={BrandColors.black} />
+          <Text style={styles.createBtnText}>CREATE MATCH</Text>
+        </Pressable>
+      </View>
+
+      {/* Quick Stats */}
+      <View style={styles.statsRow}>
+        <View style={[styles.statCard, { backgroundColor: colors.backgroundElement, borderColor: colors.border }]}>
+          <Text style={[styles.statLabel, { color: colors.textSecondary }]}>RATING</Text>
           <Text style={[styles.statValue, { color: colors.text }]}>{user?.rating ?? 1000}</Text>
-          <Text style={[styles.statLabel, { color: colors.textSecondary }]}>Rating</Text>
         </View>
-        <View style={[styles.statCard, { backgroundColor: colors.backgroundElement }]}>
-          <Text style={[styles.statValue, { color: colors.gold }]}>{user?.wins ?? 0}</Text>
-          <Text style={[styles.statLabel, { color: colors.textSecondary }]}>Wins</Text>
+        <View style={[styles.statCard, { backgroundColor: colors.backgroundElement, borderColor: colors.border }]}>
+          <Text style={[styles.statLabel, { color: colors.textSecondary }]}>WINS</Text>
+          <Text style={[styles.statValue, { color: BrandColors.greenLight }]}>{user?.wins ?? 0}</Text>
+        </View>
+        <View style={[styles.statCard, { backgroundColor: colors.backgroundElement, borderColor: colors.border }]}>
+          <Text style={[styles.statLabel, { color: colors.textSecondary }]}>LOSSES</Text>
+          <Text style={[styles.statValue, { color: colors.text }]}>{user?.losses ?? 0}</Text>
         </View>
       </View>
 
-      {/* Featured matches */}
+      {/* Available Matches */}
       <View style={styles.sectionHeader}>
-        <Text style={[styles.sectionTitle, { color: colors.text }]}>🔥 Featured matches</Text>
-        <Pressable onPress={() => router.push('/(tabs)/matches')}>
-          <Text style={[styles.seeAll, { color: colors.primary }]}>See all</Text>
+        <Text style={[styles.sectionTitle, { color: colors.text }]}>AVAILABLE MATCHES</Text>
+        <Pressable onPress={() => router.push('/(tabs)/matches' as never)}>
+          <Text style={[styles.seeAll, { color: colors.primary }]}>See all &gt;</Text>
         </Pressable>
       </View>
 
-      {isLoading ? (
+      {matchesLoading ? (
         <Loader text="Loading matches..." />
-      ) : isError ? (
+      ) : matchesError ? (
         <EmptyState
           icon={<Ionicons name="cloud-offline-outline" size={36} color={colors.textSecondary} />}
           title="Couldn't load matches"
           message="Check your connection and pull to refresh."
           action={
-            <Pressable onPress={() => refetch()}>
+            <Pressable onPress={() => refetchMatches()}>
               <Text style={{ color: colors.primary, fontWeight: '700' }}>Retry</Text>
             </Pressable>
           }
         />
       ) : featured.length === 0 ? (
         <EmptyState
-          title="No open matches yet"
-          message="Be the first to create a match and start competing for real money."
+          icon={<Ionicons name="game-controller-outline" size={36} color={colors.textSecondary} />}
+          title="No matches available"
+          message="Be the first player to create a match."
+          action={
+            <Pressable onPress={() => router.push('/match/create' as never)}>
+              <Text style={{ color: colors.primary, fontWeight: '700' }}>Create a match</Text>
+            </Pressable>
+          }
         />
       ) : (
-        featured.map((m, i) => <MatchCard key={m.id} match={m} index={i} />)
+        <View style={styles.matchesList}>
+          {featured.map((m, i) => (
+            <HomeMatchCard key={m.id} match={m} index={i} />
+          ))}
+        </View>
       )}
 
-      {/* Live matches */}
-      {allOpen.length > 0 ? (
-        <View style={styles.sectionHeader}>
-          <Text style={[styles.sectionTitle, { color: colors.text }]}>🎮 All open lobbies</Text>
-          <Text style={{ color: colors.textSecondary, fontSize: 13 }}>{allOpen.length}</Text>
-        </View>
-      ) : null}
-      {isLoading ? null : allOpen.slice(3).map((m, i) => <MatchCard key={m.id} match={m} index={i} />)}
-
-      {!isLoading && !isError && allOpen.length > 0 ? (
-        <Pressable
-          onPress={() => router.push('/(tabs)/matches')}
-          style={[styles.browseAllBtn, { borderColor: colors.border }]}
-        >
-          <Text style={{ color: colors.primary, fontWeight: '700', fontSize: 15 }}>
-            Browse all matches ({allOpen.length})
+      {/* Invite Section */}
+      <View style={[styles.inviteCard, { backgroundColor: colors.backgroundElement, borderColor: colors.border }]}>
+        <View style={styles.inviteTextBlock}>
+          <Text style={[styles.inviteTitle, { color: colors.text }]}>INVITE FRIENDS</Text>
+          <Text style={[styles.inviteSubtitle, { color: colors.textSecondary }]}>
+            Bring your friends to KickStake and earn rewards.
           </Text>
+        </View>
+        <Pressable
+          onPress={() => router.push('/(tabs)/invitations' as never)}
+          style={({ pressed }) => [
+            styles.inviteBtn,
+            { borderColor: colors.border },
+            pressed && { opacity: 0.85 },
+          ]}
+        >
+          <Text style={[styles.inviteBtnText, { color: colors.text }]}>INVITE NOW</Text>
+          <Ionicons name="chevron-forward" size={16} color={colors.textSecondary} />
         </Pressable>
-      ) : null}
+      </View>
     </Screen>
   );
 }
 
 const styles = StyleSheet.create({
-  header: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', marginBottom: 8 },
-  greeting: { fontSize: 13, fontWeight: '600' },
-  username: { fontSize: 24, fontWeight: '800', letterSpacing: -0.5 },
-  bellBtn: {
-    width: 44,
-    height: 44,
-    borderRadius: 14,
+  header: {
+    flexDirection: 'row',
+    justifyContent: 'space-between',
     alignItems: 'center',
-    justifyContent: 'center',
-  },
-  hero: {
-    borderRadius: Radius.xl,
-    padding: 24,
     marginBottom: 16,
   },
-  heroBadgeRow: { flexDirection: 'row', gap: 8, marginBottom: 14 },
-  heroTitle: { color: '#FFFFFF', fontSize: 30, fontWeight: '900', lineHeight: 36, letterSpacing: -0.8 },
-  heroSubtitle: { color: 'rgba(255,255,255,0.75)', fontSize: 14, lineHeight: 20, marginTop: 8, maxWidth: 300 },
-  heroCta: {
+  brandBlock: { flex: 1, paddingRight: 12 },
+  brandName: { color: '#FFFFFF', fontSize: 20, fontWeight: '900', letterSpacing: 1 },
+  brandTagline: { color: 'rgba(255,255,255,0.6)', fontSize: 11, fontWeight: '700', letterSpacing: 2, marginTop: 2 },
+  welcomeSection: { marginBottom: 16 },
+  welcomeGreeting: { fontSize: 14, fontWeight: '600' },
+  welcomeTagline: { fontSize: 16, fontWeight: '800', marginTop: 2, letterSpacing: -0.3 },
+
+  walletCard: {
+    borderRadius: Radius.xl,
+    borderWidth: 1,
+    padding: 20,
+    marginBottom: 16,
+  },
+  walletTopRow: {
     flexDirection: 'row',
+    justifyContent: 'space-between',
+    alignItems: 'center',
+  },
+  walletLabel: { fontSize: 11, fontWeight: '700', letterSpacing: 1.2, textTransform: 'uppercase' },
+  eyeButton: { padding: 4, borderRadius: 12 },
+  walletBalance: { fontSize: 36, fontWeight: '900', letterSpacing: -1, marginTop: 8 },
+  walletActions: {
+    flexDirection: 'row',
+    gap: 10,
+    marginTop: 16,
+  },
+  walletBtn: {
+    flex: 1,
+    paddingVertical: 14,
+    borderRadius: Radius.lg,
+    borderWidth: 1.5,
     alignItems: 'center',
     justifyContent: 'center',
-    gap: 8,
-    backgroundColor: BrandColors.gold,
-    borderRadius: Radius.lg,
-    paddingVertical: 14,
-    marginTop: 18,
   },
-  heroCtaText: { color: BrandColors.black, fontWeight: '800', fontSize: 15 },
-  statsStrip: { flexDirection: 'row', gap: 10, marginBottom: 24 },
+  walletBtnText: { fontSize: 13, fontWeight: '800', letterSpacing: 0.5 },
+
+  createCard: {
+    borderRadius: Radius.xl,
+    padding: 20,
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'space-between',
+    marginBottom: 16,
+    overflow: 'hidden',
+  },
+  createTextBlock: { flex: 1, paddingRight: 12 },
+  createTitle: { color: '#FFFFFF', fontSize: 16, fontWeight: '900', letterSpacing: 0.5 },
+  createSubtitle: { color: 'rgba(255,255,255,0.8)', fontSize: 13, marginTop: 4, lineHeight: 18 },
+  createBtn: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 6,
+    backgroundColor: '#FFFFFF',
+    paddingHorizontal: 18,
+    paddingVertical: 12,
+    borderRadius: Radius.lg,
+  },
+  createBtnText: { color: BrandColors.black, fontSize: 13, fontWeight: '900', letterSpacing: 0.3 },
+
+  statsRow: {
+    flexDirection: 'row',
+    gap: 10,
+    marginBottom: 24,
+  },
   statCard: {
     flex: 1,
     borderRadius: Radius.lg,
+    borderWidth: 1,
     padding: 14,
     alignItems: 'center',
   },
-  statValue: { fontSize: 17, fontWeight: '800' },
-  statLabel: { fontSize: 11.5, fontWeight: '600', marginTop: 2 },
+  statLabel: { fontSize: 10, fontWeight: '700', letterSpacing: 1, textTransform: 'uppercase' },
+  statValue: { fontSize: 20, fontWeight: '900', marginTop: 4 },
+
   sectionHeader: {
     flexDirection: 'row',
     justifyContent: 'space-between',
     alignItems: 'center',
     marginBottom: 12,
   },
-  sectionTitle: { fontSize: 18, fontWeight: '800', letterSpacing: -0.3 },
+  sectionTitle: { fontSize: 14, fontWeight: '800', letterSpacing: 0.8 },
   seeAll: { fontSize: 14, fontWeight: '700' },
-  browseAllBtn: {
-    borderWidth: 1.5,
-    borderRadius: Radius.lg,
-    paddingVertical: 14,
-    alignItems: 'center',
-    marginTop: 4,
-  },
-});
 
+  matchesList: { marginBottom: 24 },
+
+  inviteCard: {
+    borderRadius: Radius.xl,
+    borderWidth: 1,
+    padding: 16,
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'space-between',
+    marginBottom: 24,
+  },
+  inviteTextBlock: { flex: 1, paddingRight: 12 },
+  inviteTitle: { fontSize: 14, fontWeight: '800', letterSpacing: 0.5 },
+  inviteSubtitle: { fontSize: 13, marginTop: 4, lineHeight: 18 },
+  inviteBtn: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 4,
+    paddingHorizontal: 14,
+    paddingVertical: 10,
+    borderRadius: Radius.lg,
+    borderWidth: 1,
+  },
+  inviteBtnText: { fontSize: 12, fontWeight: '800', letterSpacing: 0.3 },
+});

@@ -13,12 +13,12 @@ interface BadgeProps {
 }
 
 const TONES: Record<Tone, { bg: string; fg: string }> = {
-  blue: { bg: BrandColors.royalBlue + '22', fg: BrandColors.royalBlueLight },
+  blue: { bg: BrandColors.kickstakeRed + '22', fg: BrandColors.kickstakeRedLight },
   gold: { bg: BrandColors.gold + '22', fg: BrandColors.gold },
   green: { bg: BrandColors.green + '22', fg: BrandColors.greenLight },
-  red: { bg: BrandColors.red + '22', fg: BrandColors.red },
+  red: { bg: BrandColors.red + '22', fg: BrandColors.redLight },
   neutral: { bg: BrandColors.gray + '22', fg: BrandColors.grayLight },
-  navy: { bg: BrandColors.navyLighter, fg: '#A9B7D9' },
+  navy: { bg: BrandColors.surfaceSecondary, fg: '#9CA3AF' },
 };
 
 export function Badge({ label, tone = 'neutral', icon }: BadgeProps) {
@@ -38,7 +38,7 @@ const styles = StyleSheet.create({
     gap: 4,
     paddingHorizontal: 10,
     paddingVertical: 4,
-    borderRadius: Radius.round,
+    borderRadius: Radius.full,
   },
   text: {
     fontSize: 12,

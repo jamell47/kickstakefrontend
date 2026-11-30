@@ -1,103 +1,103 @@
 /**
- * Leaderboard — top players by rating (real API).
+ * Leaderboard — top players by multiple metrics with podium for top 3.
  */
+import { useState } from 'react';
 import { Pressable, StyleSheet, Text, View } from 'react-native';
 import { useQuery } from '@tanstack/react-query';
 import { Ionicons } from '@expo/vector-icons';
 import Animated, { FadeInUp } from 'react-native-reanimated';
 import { BrandColors, Radius } from '@/constants/theme';
 import { useTheme } from '@/hooks/use-theme';
-import { leaderboardApi } from '@/api';
+import { progressionApi } from '@/api';
 import { Screen } from '@/components/ui/Screen';
 import { Header } from '@/components/layout/Header';
 import { Avatar } from '@/components/ui/Avatar';
 import { Badge } from '@/components/ui/Badge';
 import { EmptyState } from '@/components/ui/EmptyState';
 import { Loader } from '@/components/ui/Loader';
-import type { User } from '@/api/types';
+import { XpBar } from '@/components/progression/XpBar';
+import type { LeaderboardEntry } from '@/api/types';
 
-function RankBadge({ rank }: { rank: number }) {
-  const colors = {
-    1: BrandColors.gold,
-    2: '#C0C0C0',
-    3: '#CD7F32',
-  } as const;
-  if (rank <= 3) {
-    return (
-      <View style={[styles.rankMedal, { backgroundColor: colors[rank as 1 | 2 | 3] }]}>
-        <Text style={styles.rankMedalText}>{rank}</Text>
-      </View>
-    );
-  }
-  return <Text style={[styles.rankNum, { color: '#8E94A3' }]}>{rank}</Text>;
-}
+type Metric = 'tournament_wins' | 'earnings' | 'xp' | 'level' | 'wins' | 'win_rate' | 'streak' | 'activity';
+type Period = 'WEEKLY' | 'MONTHLY' | 'YEARLY' | 'ALL_TIME';
 
-function Row({ user, rank }: { user: User; rank: number }) {
+const METRICS: { key: Metric; label: string }[] = [
+  { key: 'xp', label: 'Most XP' },
+  { key: 'level', label: 'Highest Level' },
+  { key: 'wins', label: 'Most Wins' },
+  { key: 'tournament_wins', label: 'Tournament Champs' },
+  { key: 'earnings', label: 'Highest Earnings' },
+  { key: 'win_rate', label: 'Best Win Rate' },
+  { key: 'streak', label: 'Longest Streak' },
+  { key: 'activity', label: 'Most Active' },
+];
+
+function Podium({ entries }: { entries: LeaderboardEntry[] }) {
   const colors = useTheme();
+  const top = entries.slice(0, 3);
+  if (top.length === 0) return null;
+
+  const order = [1, 0, 2];
+  const heights = [120, 100, 80];
+  const medals = { 1: BrandColors.gold, 2: '#C0C0C0', 3: '#CD7F32' } as const;
+
   return (
-    <Animated.View entering={FadeInUp.duration(300).delay(rank * 40)}>
-      <View style={[styles.row, { backgroundColor: colors.backgroundElement, borderColor: colors.border }]}>
-        <RankBadge rank={rank} />
-        <Avatar username={user.username} uri={user.avatarUrl} size={42} />
-        <View style={styles.rowInfo}>
-          <Text style={[styles.rowName, { color: colors.text }]} numberOfLines={1}>
-            {user.username}
-          </Text>
-          <Text style={[styles.rowRecord, { color: colors.textSecondary }]}>
-            {user.wins}W · {user.losses}L · {user.draws}D
-          </Text>
-        </View>
-        <View style={styles.rowRight}>
-          <Text style={[styles.rating, { color: colors.gold }]}>{user.rating}</Text>
-          <Text style={[styles.ratingLabel, { color: colors.textSecondary }]}>rating</Text>
-        </View>
-      </View>
-    </Animated.View>
+    <View style={styles.podium}>
+      {order.map((idx) => {
+        const entry = top[idx];
+        if (!entry) return null;
+        return (
+          <Animated.View key={entry.id} entering={FadeInUp.duration(500).delay(idx * 80)} style={styles.podiumItem}>
+            <Avatar username={entry.username} uri={entry.avatarUrl} avatarId={entry.avatarId} size="lg" />
+            <Text style={[styles.podiumName, { color: colors.text }]} numberOfLines={1}>
+              {entry.title?.icon ? `${entry.title.icon} ` : ''}{entry.username}
+            </Text>
+            <Text style={[styles.podiumValue, { color: BrandColors.gold }]}>
+              {entry.value.toLocaleString()}
+            </Text>
+            <View style={[styles.medal, { backgroundColor: medals[idx as 1 | 2 | 3] }]}>
+              <Text style={styles.medalText}>{idx + 1}</Text>
+            </View>
+          </Animated.View>
+        );
+      })}
+    </View>
   );
 }
 
 export default function LeaderboardScreen() {
   const colors = useTheme();
+  const [metric, setMetric] = useState<Metric>('xp');
+  const [period, setPeriod] = useState<Period>('ALL_TIME');
+
   const { data, isLoading, isError, refetch } = useQuery({
-    queryKey: ['leaderboard'],
-    queryFn: () => leaderboardApi.get(),
+    queryKey: ['leaderboard', metric, period],
+    queryFn: () => progressionApi.getLeaderboard(metric, period, 100),
   });
 
-  const users = data?.data.users ?? [];
+  const entries = (data?.data?.data ?? []) as LeaderboardEntry[];
 
   return (
-    <Screen header={<Header title="Leaderboard" subtitle="Kenya's top eFootball players" />}>
-      <View style={styles.podium}>
-        {users.slice(0, 3).map((u, i) => {
-          const rank = i + 1;
-          const isTop = rank === 1;
-          return (
-            <View
-              key={u.id}
-              style={[
-                styles.podiumCard,
-                {
-                  backgroundColor: colors.backgroundElement,
-                  borderColor: isTop ? BrandColors.gold : colors.border,
-                  transform: [{ scale: isTop ? 1.06 : 0.94 }],
-                },
-              ]}
-            >
-              <Text style={{ fontSize: 22, marginBottom: 4 }}>
-                {rank === 1 ? '🥇' : rank === 2 ? '🥈' : '🥉'}
-              </Text>
-              <Avatar username={u.username} uri={u.avatarUrl} size={isTop ? 58 : 48} />
-              <Text style={[styles.podiumName, { color: colors.text }]} numberOfLines={1}>
-                {u.username}
-              </Text>
-              <Text style={[styles.podiumRating, { color: BrandColors.gold }]}>{u.rating}</Text>
-            </View>
-          );
-        })}
+    <Screen header={<Header title="Leaderboard" subtitle="Global rankings" />}>
+      <View style={styles.controls}>
+        <View style={styles.metricRow}>
+          {METRICS.map((m) => (
+            <Pressable key={m.key} onPress={() => setMetric(m.key)}>
+              <Badge label={m.label} tone={metric === m.key ? 'gold' : 'neutral'} />
+            </Pressable>
+          ))}
+        </View>
+        <View style={styles.periodRow}>
+          {(['WEEKLY', 'MONTHLY', 'YEARLY', 'ALL_TIME'] as Period[]).map((p) => (
+            <Pressable key={p} onPress={() => setPeriod(p)}>
+              <Badge label={p.replace('_', ' ')} tone={period === p ? 'blue' : 'neutral'} />
+            </Pressable>
+          ))}
+        </View>
       </View>
 
       {isLoading ? (
-        <Loader text="Loading leaderboard..." />
+        <Loader text="Loading rankings..." />
       ) : isError ? (
         <EmptyState
           icon={<Ionicons name="cloud-offline-outline" size={36} color={colors.textSecondary} />}
@@ -109,59 +109,83 @@ export default function LeaderboardScreen() {
             </Pressable>
           }
         />
-      ) : users.length === 0 ? (
+      ) : entries.length === 0 ? (
         <EmptyState
           icon={<Ionicons name="podium-outline" size={36} color={colors.textSecondary} />}
           title="No players ranked yet"
-          message="Play matches to climb the leaderboard. First place is up for grabs!"
+          message="Play matches to climb the leaderboard."
         />
       ) : (
-        users.map((u, i) => <Row key={u.id} user={u} rank={i + 1} />)
+        <View>
+          <Podium entries={entries} />
+          <Text style={[styles.listTitle, { color: colors.text }]}>Rankings</Text>
+          {entries.slice(3).map((e, i) => (
+            <Animated.View key={e.id} entering={FadeInUp.duration(300).delay(i * 40)}>
+              <View style={[styles.row, { backgroundColor: colors.backgroundElement, borderColor: colors.border }]}>
+                <Text style={[styles.rankNum, { color: colors.textSecondary }]}>{e.rank}</Text>
+                <Avatar username={e.username} uri={e.avatarUrl} avatarId={e.avatarId} size="md" />
+                <View style={styles.rowInfo}>
+                  <Text style={[styles.rowName, { color: colors.text }]} numberOfLines={1}>
+                    {e.title?.icon ? `${e.title.icon} ` : ''}{e.username}
+                  </Text>
+                  {e.title && <Text style={[styles.rowTitle, { color: colors.textSecondary }]} numberOfLines={1}>"{e.title.name}"</Text>}
+                  <XpBar level={e.level} xp={e.xp} xpToNext={0} showLabel={false} />
+                </View>
+                <View style={styles.rowRight}>
+                  <Text style={[styles.value, { color: BrandColors.gold }]}>
+                    {metric === 'earnings' ? `KES ${e.value.toLocaleString()}` : metric === 'xp' ? `${e.value.toLocaleString()} XP` : metric === 'level' ? `Lvl ${e.value}` : e.value.toLocaleString()}
+                  </Text>
+                </View>
+              </View>
+            </Animated.View>
+          ))}
+        </View>
       )}
     </Screen>
   );
 }
 
 const styles = StyleSheet.create({
+  controls: { marginBottom: 16 },
+  metricRow: { flexDirection: 'row', flexWrap: 'wrap', gap: 6, marginBottom: 8 },
+  periodRow: { flexDirection: 'row', gap: 6 },
   podium: {
     flexDirection: 'row',
-    justifyContent: 'center',
     alignItems: 'flex-end',
-    gap: 10,
-    marginBottom: 20,
+    justifyContent: 'center',
+    gap: 12,
+    marginBottom: 24,
+    paddingVertical: 16,
   },
-  podiumCard: {
+  podiumItem: {
     alignItems: 'center',
-    padding: 14,
-    borderRadius: Radius.lg,
-    borderWidth: 1.5,
-    minWidth: 96,
+    gap: 8,
+    flex: 1,
   },
-  podiumName: { fontSize: 13, fontWeight: '800', marginTop: 8, maxWidth: 84 },
-  podiumRating: { fontSize: 16, fontWeight: '900', marginTop: 2 },
+  podiumName: { fontSize: 13, fontWeight: '800', textAlign: 'center' },
+  podiumValue: { fontSize: 12, fontWeight: '700' },
+  medal: {
+    width: 24,
+    height: 24,
+    borderRadius: 12,
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  medalText: { color: '#000', fontWeight: '900', fontSize: 12 },
+  listTitle: { fontSize: 16, fontWeight: '800', marginBottom: 12, marginLeft: 4 },
   row: {
     flexDirection: 'row',
     alignItems: 'center',
-    gap: 12,
-    padding: 14,
+    gap: 10,
+    padding: 12,
     borderRadius: Radius.lg,
     borderWidth: 1,
     marginBottom: 8,
   },
-  rankMedal: {
-    width: 30,
-    height: 30,
-    borderRadius: 15,
-    alignItems: 'center',
-    justifyContent: 'center',
-  },
-  rankMedalText: { color: '#000', fontWeight: '900', fontSize: 14 },
-  rankNum: { width: 30, textAlign: 'center', fontWeight: '800', fontSize: 14 },
+  rankNum: { width: 28, textAlign: 'center', fontWeight: '800', fontSize: 13 },
   rowInfo: { flex: 1 },
-  rowName: { fontSize: 15, fontWeight: '800' },
-  rowRecord: { fontSize: 12, marginTop: 2 },
+  rowName: { fontSize: 14, fontWeight: '800' },
+  rowTitle: { fontSize: 11, fontStyle: 'italic', fontWeight: '600' },
   rowRight: { alignItems: 'flex-end' },
-  rating: { fontSize: 18, fontWeight: '900' },
-  ratingLabel: { fontSize: 10, fontWeight: '700', textTransform: 'uppercase' },
+  value: { fontSize: 14, fontWeight: '900' },
 });
-

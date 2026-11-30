@@ -15,21 +15,14 @@ import {
   Dimensions,
   Pressable,
 } from 'react-native';
-import {
-  GestureHandlerRootView,
-  PanGesture,
-} from 'react-native-gesture-handler';
-import {
-  Animated,
+import Animated, {
   useSharedValue,
   useAnimatedStyle,
-  useAnimatedProps,
   withSpring,
   withTiming,
-  interpolate,
-  Extrapolate,
   runOnJS,
 } from 'react-native-reanimated';
+import { Gesture, GestureDetector } from 'react-native-gesture-handler';
 import { BlurView } from 'expo-blur';
 import { radius } from '@/constants/radius';
 import { shadows } from '@/constants/shadows';
@@ -94,7 +87,7 @@ export const BottomSheet: React.FC<BottomSheetProps> = ({
     }
   }, [visible, snapPoint, maxHeight, isFit]);
 
-  const pan = PanGesture()
+  const pan = Gesture.Pan()
     .onStart(() => {
       translateY.value = withSpring(translateY.value, springConfig.gentle);
     })
@@ -105,7 +98,7 @@ export const BottomSheet: React.FC<BottomSheetProps> = ({
         translateY.value = event.translationY * 0.5;
       }
     })
-    .onEnd((event) => {
+    .onEnd((event: any) => {
       const shouldClose =
         event.translationY > 80 ||
         (event.velocityY > 3 && event.translationY > 0);
@@ -144,40 +137,42 @@ export const BottomSheet: React.FC<BottomSheetProps> = ({
         />
       </Animated.View>
 
-      <Animated.View
-        style={[
-          styles.sheet,
-          {
-            maxHeight: isFit ? 'auto' : targetHeight,
-            backgroundColor: backgroundColor ?? theme.surface,
-            borderTopLeftRadius: borderTopLeftRadius ?? radius.xl,
-            borderTopRightRadius: borderTopRightRadius ?? radius.xl,
-            ...shadows.xl2,
-          },
-          contentStyle,
-          style,
-        ]}
-      >
-        {showDragIndicator && (
-          <View style={[styles.dragIndicator, { backgroundColor: theme.border }]} />
-        )}
-        <View
-          style={{
-            borderTopLeftRadius: borderTopLeftRadius ?? radius.xl,
-            borderTopRightRadius: borderTopRightRadius ?? radius.xl,
-            overflow: 'hidden',
-          }}
+      <GestureDetector gesture={pan}>
+        <Animated.View
+          style={[
+            styles.sheet,
+            {
+              maxHeight: isFit ? 'auto' : targetHeight,
+              backgroundColor: backgroundColor ?? theme.surface,
+              borderTopLeftRadius: borderTopLeftRadius ?? radius.xl,
+              borderTopRightRadius: borderTopRightRadius ?? radius.xl,
+              ...shadows.xl2,
+            },
+            contentStyle,
+            style,
+          ]}
         >
-          {children}
-        </View>
-      </Animated.View>
+          {showDragIndicator && (
+            <View style={[styles.dragIndicator, { backgroundColor: theme.border }]} />
+          )}
+          <View
+            style={{
+              borderTopLeftRadius: borderTopLeftRadius ?? radius.xl,
+              borderTopRightRadius: borderTopRightRadius ?? radius.xl,
+              overflow: 'hidden',
+            }}
+          >
+            {children}
+          </View>
+        </Animated.View>
+      </GestureDetector>
     </View>
   );
 };
 
 const styles = StyleSheet.create({
   container: {
-    ...StyleSheet.absoluteFillObject,
+    ...StyleSheet.absoluteFill,
     justifyContent: 'flex-end',
   },
   sheet: {

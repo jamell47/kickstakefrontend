@@ -1,7 +1,7 @@
 /**
  * Matches — browse all lobbies with filters + create CTA.
  */
-import { useCallback, useState } from 'react';
+import { useCallback, useEffect, useState } from 'react';
 import { Pressable, StyleSheet, Text, View, ScrollView } from 'react-native';
 import { useRouter } from 'expo-router';
 import { useQuery, useQueryClient } from '@tanstack/react-query';
@@ -21,8 +21,8 @@ import type { MatchStatus } from '@/api/types';
 
 const STATUS_FILTERS: { label: string; value: MatchStatus | 'ALL' }[] = [
   { label: 'All', value: 'ALL' },
-  { label: 'Open', value: 'OPEN' },
-  { label: 'Live', value: 'IN_PROGRESS' },
+  { label: 'Open', value: 'WAITING_FOR_PLAYER' },
+  { label: 'Live', value: 'PLAYING' },
   { label: 'Completed', value: 'COMPLETED' },
 ];
 
@@ -34,7 +34,7 @@ export default function MatchesScreen() {
   const queryClient = useQueryClient();
   const socket = useSocket();
 
-  const [status, setStatus] = useState<MatchStatus | 'ALL'>('OPEN');
+const [status, setStatus] = useState<MatchStatus | 'ALL'>('WAITING_FOR_PLAYER');
   const [mode, setMode] = useState<string>('ALL');
 
   const { data, isLoading, isError, refetch } = useQuery({
@@ -47,11 +47,17 @@ export default function MatchesScreen() {
   });
 
   const refresh = useCallback(() => {
-    queryClient.invalidateQueries({ queryKey: ['matches'] });
-  }, [queryClient]);
+    queryClient.invalidateQueries({ queryKey: ['matches', status, mode] });
+  }, [queryClient, status, mode]);
 
-  socket.on('lobby:new', refresh);
-  socket.on('lobby:update', refresh);
+  useEffect(() => {
+    const unsubNew = socket.on('lobby:new', refresh);
+    const unsubUpdate = socket.on('lobby:update', refresh);
+    return () => {
+      unsubNew();
+      unsubUpdate();
+    };
+  }, [socket, refresh]);
 
   const matches = data?.data.matches ?? [];
 
@@ -117,11 +123,10 @@ export default function MatchesScreen() {
       )}
 
       <View style={styles.fab}>
-        <Button
+<Button
           title="Create match"
           variant="gold"
           onPress={() => router.push('/match/create' as never)}
-          icon={<Ionicons name="add" size={20} color={BrandColors.black} />}
         />
       </View>
     </Screen>

@@ -25,6 +25,7 @@ import { colors, GOLD, RED } from '@/constants/colors';
 import { radius } from '@/constants/radius';
 import { springConfig } from '@/constants/animations';
 import { useTheme } from '@/hooks/use-theme';
+import { hapticLight } from '@/lib/haptics';
 import { Icon } from './Icon';
 import { Text } from './Text';
 import type { IconName } from './Icon';
@@ -40,6 +41,7 @@ export interface ButtonProps {
   iconPosition?: 'left' | 'right';
   loading?: boolean;
   disabled?: boolean;
+  haptic?: boolean;
   title: string;
   onPress?: (event: GestureResponderEvent) => void;
   style?: ViewStyle;
@@ -70,6 +72,7 @@ export const Button: React.FC<ButtonProps> = ({
   iconPosition = 'left',
   loading = false,
   disabled = false,
+  haptic = false,
   title,
   onPress,
   style,
@@ -84,6 +87,7 @@ export const Button: React.FC<ButtonProps> = ({
 
   const handlePressIn = () => {
     scale.value = withSpring(0.96, springConfig.gentle);
+    if (haptic) hapticLight();
   };
 
   const handlePressOut = () => {
@@ -108,13 +112,13 @@ export const Button: React.FC<ButtonProps> = ({
   const gradientColors = (() => {
     switch (variant) {
       case 'primary':
-        return [theme.accent, theme.primary];
+        return [theme.accent, theme.primary] as const;
       case 'gold':
-        return [GOLD[400], GOLD[600]];
+        return [GOLD[400], GOLD[600]] as const;
       case 'destructive':
-        return [RED[400], RED[600]];
+        return [RED[400], RED[600]] as const;
       default:
-        return ['transparent', 'transparent'];
+        return ['transparent', 'transparent'] as const;
     }
   })();
 

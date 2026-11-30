@@ -6,17 +6,22 @@
  */
 
 import React from 'react';
-import { View, StyleSheet, ViewStyle } from 'react-native';
+import { View, StyleSheet, ViewStyle, Text, ImageSourcePropType } from 'react-native';
 import { Image } from 'expo-image';
 import { useTheme } from '@/hooks/use-theme';
 import { Icon } from './Icon';
+import { getAvatarSource, isValidAvatarId } from '@/constants/avatarAssets';
+import type { AvatarId } from '@/constants/avatarRegistry';
 
 export type AvatarSize = 'xs' | 'sm' | 'md' | 'lg' | 'xl' | 'xxl';
 export type OnlineStatus = 'online' | 'offline' | 'away' | 'busy' | 'dnd';
 
 export interface AvatarProps {
-  source?: string | { uri: string };
+  source?: string | { uri: string } | null;
+  uri?: string | { uri: string } | null;
+  avatarId?: AvatarId | string | null;
   fallback?: React.ReactNode;
+  username?: string;
   size?: AvatarSize;
   status?: OnlineStatus;
   statusPosition?: 'bottom-right' | 'bottom-left' | 'top-right' | 'top-left';
@@ -55,7 +60,10 @@ const statusBorderWidth: Record<'sm' | 'md' | 'lg', number> = {
 
 export const Avatar: React.FC<AvatarProps> = ({
   source,
+  uri,
+  avatarId,
   fallback,
+  username,
   size = 'md',
   status,
   statusPosition = 'bottom-right',
@@ -65,17 +73,32 @@ export const Avatar: React.FC<AvatarProps> = ({
   const theme = useTheme();
   const avatarSize = sizeConfig[size];
   const ss = statusSizeConfig[statusSize];
-  const borderWidth = statusBorderWidth[statusSize];
+  const borderWidth = statusSizeConfig[statusSize];
 
-  const imageUri = typeof source === 'string' ? source : source?.uri;
+  let imageUri: string | null = null;
+  let imageSource: ImageSourcePropType | null = null;
+
+  if (avatarId && isValidAvatarId(avatarId)) {
+    imageSource = getAvatarSource(avatarId);
+  } else if (avatarId) {
+    imageUri = null;
+  } else {
+    const rawUri = typeof source === 'string' ? source : typeof source === 'object' && source?.uri ? source.uri : typeof uri === 'string' ? uri : uri?.uri;
+    imageUri = rawUri ?? null;
+  }
+
+  if (__DEV__) {
+    console.log('[Avatar]', { avatarId, hasImageSource: !!imageSource, hasImageUri: !!imageUri, username });
+  }
 
   const renderImage = () => {
-    if (!imageUri) {
+    if (!imageSource && !imageUri) {
       return null;
     }
+    const src = imageSource || { uri: imageUri! };
     return (
       <Image
-        source={{ uri: imageUri }}
+        source={src}
         style={[styles.avatar, { width: avatarSize, height: avatarSize, borderRadius: avatarSize / 2 }]}
         contentFit="cover"
         transition={200}
@@ -86,21 +109,26 @@ export const Avatar: React.FC<AvatarProps> = ({
   const renderFallback = () => {
     if (fallback) {
       return (
-        <View style={[styles.avatar, styles.fallback, { width: avatarSize, height: avatarSize, borderRadius: avatarSize / 2, backgroundColor: theme.surface }] as ViewStyle}>
+        <View style={[styles.avatar, styles.fallback, { width: avatarSize, height: avatarSize, borderRadius: avatarSize / 2, backgroundColor: theme.surface }]}>
           {fallback}
         </View>
       );
     }
+    const initial = username ? username.charAt(0).toUpperCase() : null;
     return (
       <View style={[styles.avatar, styles.fallback, { width: avatarSize, height: avatarSize, borderRadius: avatarSize / 2, backgroundColor: theme.surface }, { justifyContent: 'center', alignItems: 'center' }]}>
-        <Icon name="User" size={avatarSize * 0.4} color={theme.textSecondary} />
+        {initial ? (
+          <Text style={[styles.fallbackText, { color: theme.textSecondary, fontSize: avatarSize * 0.4 }]}>{initial}</Text>
+        ) : (
+          <Icon name="User" size={avatarSize * 0.4} color={theme.textSecondary} />
+        )}
       </View>
     );
   };
 
   return (
     <View style={[{ width: avatarSize, height: avatarSize }, style]}>
-      {imageUri ? renderImage() : renderFallback()}
+      {(imageSource || imageUri) ? renderImage() : renderFallback()}
       {status && (
         <View
           style={[
@@ -133,6 +161,9 @@ const styles = StyleSheet.create({
     backgroundColor: 'transparent',
   },
   fallback: {},
+  fallbackText: {
+    fontWeight: '700',
+  },
   status: {},
 });
 

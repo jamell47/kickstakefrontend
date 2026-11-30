@@ -21,13 +21,16 @@ import { Icon } from './Icon';
 import { Text } from './Text';
 import type { IconName } from './Icon';
 
-export interface InputProps extends TextInputProps {
+export interface InputProps extends Omit<TextInputProps, 'style'> {
   label?: string;
   placeholder?: string;
   icon?: IconName;
   iconPosition?: 'left' | 'right';
+  leftIcon?: React.ReactNode;
+  rightIcon?: React.ReactNode;
   error?: string;
   helperText?: string;
+  hint?: string;
   secureTextEntry?: boolean;
   showPasswordToggle?: boolean;
   disabled?: boolean;
@@ -42,8 +45,11 @@ export const Input = forwardRef<TextInput, InputProps>(
       placeholder,
       icon,
       iconPosition = 'left',
+      leftIcon,
+      rightIcon,
       error,
       helperText,
+      hint,
       secureTextEntry,
       showPasswordToggle = false,
       disabled = false,
@@ -83,6 +89,7 @@ export const Input = forwardRef<TextInput, InputProps>(
           {icon && iconPosition === 'left' && (
             <Icon name={icon} size={18} color={theme.textSecondary} style={styles.leftIcon} />
           )}
+          {leftIcon && <View style={styles.leftIcon}>{leftIcon}</View>}
           <TextInput
             ref={ref}
             placeholder={placeholder}
@@ -94,9 +101,9 @@ export const Input = forwardRef<TextInput, InputProps>(
             style={[
               styles.input,
               { color: textColor },
-              icon && iconPosition === 'left' && styles.inputWithLeftIcon,
-              icon && iconPosition === 'right' && styles.inputWithRightIcon,
-              showPasswordToggle && styles.inputWithRightIcon,
+              ...((icon && iconPosition === 'left') || leftIcon ? [styles.inputWithLeftIcon] : []),
+              ...((icon && iconPosition === 'right') || rightIcon ? [styles.inputWithRightIcon] : []),
+              ...(showPasswordToggle ? [styles.inputWithRightIcon] : []),
               inputStyle,
             ]}
             {...props}
@@ -104,6 +111,7 @@ export const Input = forwardRef<TextInput, InputProps>(
           {icon && iconPosition === 'right' && (
             <Icon name={icon} size={18} color={theme.textSecondary} style={styles.rightIcon} />
           )}
+          {rightIcon && <View style={styles.rightIcon}>{rightIcon}</View>}
           {showPasswordToggle && (
             <Pressable onPress={togglePassword}>
               <Icon

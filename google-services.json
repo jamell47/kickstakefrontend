@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "78776079096",
+    "project_id": "kickstake-5499f",
+    "storage_bucket": "kickstake-5499f.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:78776079096:android:74b95fe20ef42fa0fba10d",
+        "android_client_info": {
+          "package_name": "com.otfdurk.frontend"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyDrWIdgfu1uzfhVaou7A3YNYKiGoYxxTQw"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

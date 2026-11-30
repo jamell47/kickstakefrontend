@@ -13,18 +13,48 @@ import { MoneyText } from '@/components/ui/MoneyText';
 import { Avatar } from '@/components/ui/Avatar';
 import type { Match, MatchStatus } from '@/api/types';
 
-const STATUS_TONE: Record<MatchStatus, 'blue' | 'green' | 'gold' | 'red' | 'neutral'> = {
+const STATUS_TONE: Record<MatchStatus, 'blue' | 'green' | 'gold' | 'red' | 'neutral' | 'navy'> = {
   OPEN: 'green',
+  WAITING_FOR_PLAYER: 'blue',
+  WAITING_FOR_ROOM: 'gold',
+  ROOM_SENT: 'green',
+  READY: 'green',
+  START_PENDING: 'gold',
+  PLAYING: 'blue',
   IN_PROGRESS: 'blue',
+  RESULT_PENDING: 'gold',
+  RESULT_SUBMISSION: 'gold',
+  UNDER_REVIEW: 'navy',
+  RESULT_VERIFIED: 'green',
+  DISPUTED: 'red',
   COMPLETED: 'gold',
   CANCELLED: 'red',
+  EXPIRED: 'red',
+  REFUNDED: 'neutral',
+  INVITATION_PENDING: 'gold',
+  INVITATION_ACCEPTED: 'green',
 };
 
 const STATUS_LABEL: Record<MatchStatus, string> = {
   OPEN: 'Open',
+  WAITING_FOR_PLAYER: 'Open',
+  WAITING_FOR_ROOM: 'Room',
+  ROOM_SENT: 'Ready',
+  READY: 'Ready',
+  START_PENDING: 'Starting',
+  PLAYING: 'Live',
   IN_PROGRESS: 'Live',
+  RESULT_PENDING: 'Result',
+  RESULT_SUBMISSION: 'Submit',
+  UNDER_REVIEW: 'Review',
+  RESULT_VERIFIED: 'Verified',
+  DISPUTED: 'Disputed',
   COMPLETED: 'Done',
   CANCELLED: 'Cancelled',
+  EXPIRED: 'Expired',
+  REFUNDED: 'Refunded',
+  INVITATION_PENDING: 'Inviting',
+  INVITATION_ACCEPTED: 'Joined',
 };
 
 interface MatchCardProps {
@@ -38,10 +68,10 @@ export function MatchCard({ match, index = 0 }: MatchCardProps) {
 
   const gradientColors =
     match.status === 'OPEN'
-      ? ([BrandColors.royalBlue + 'CC', BrandColors.navy] as const)
+      ? ([BrandColors.kickstakeRed + 'CC', BrandColors.kickstakeRedDark] as const)
       : match.status === 'IN_PROGRESS'
-        ? ([BrandColors.green + 'CC', BrandColors.navy] as const)
-        : ([BrandColors.navyLighter, BrandColors.navy] as const);
+        ? ([BrandColors.green + 'CC', BrandColors.kickstakeRedDark] as const)
+        : ([BrandColors.surfaceSecondary, BrandColors.surface] as const);
 
   return (
     <Animated.View entering={FadeInUp.duration(350).delay(index * 60)}>
@@ -93,7 +123,12 @@ export function MatchCard({ match, index = 0 }: MatchCardProps) {
             <View style={styles.avatars}>
               {match.players.slice(0, 5).map((p, i) => (
                 <View key={p.id} style={{ marginLeft: i === 0 ? 0 : -10 }}>
-                  <Avatar username={p.user?.username} uri={p.user?.avatarUrl} size={30} />
+                  <Avatar source={p.user?.avatarUrl ?? undefined} avatarId={p.user?.avatarId} size="sm" />
+                </View>
+              ))}
+              {match.players.slice(0, 5).map((p) => (
+                <View key={`info-${p.id}`} style={{ marginLeft: 4 }}>
+                  <Badge label={p.user?.username ?? ''} tone="neutral" />
                 </View>
               ))}
               {match.playerCount === 0 ? (

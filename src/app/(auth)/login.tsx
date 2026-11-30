@@ -1,7 +1,7 @@
 /**
  * Login — premium auth screen with brand hero.
  */
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { Pressable, StyleSheet, Text, View } from 'react-native';
 import { useRouter } from 'expo-router';
 import { LinearGradient } from 'expo-linear-gradient';
@@ -19,20 +19,29 @@ export default function LoginScreen() {
   const login = useAuthStore((s) => s.login);
   const isLoading = useAuthStore((s) => s.isLoading);
   const error = useAuthStore((s) => s.error);
+  const user = useAuthStore((s) => s.user);
 
   const [identifier, setIdentifier] = useState('');
   const [password, setPassword] = useState('');
   const [showPass, setShowPass] = useState(false);
 
+  useEffect(() => {
+    if (user?.id) {
+      router.replace('/(tabs)/home' as never);
+    }
+  }, [user?.id, router]);
+
   const handleLogin = async () => {
-    const ok = await login(identifier.trim(), password);
-    if (ok) router.replace('/(tabs)');
+    // Navigation is handled by the useEffect above that watches user?.id.
+    // This ensures the Zustand state update has propagated to all subscribers
+    // (including the tabs layout's route protection) before navigation.
+    await login(identifier.trim(), password);
   };
 
   return (
     <Screen scroll>
       <LinearGradient
-        colors={[BrandColors.navy, BrandColors.navyLighter, BrandColors.navy]}
+        colors={[BrandColors.kickstakeRedDark, BrandColors.surface, BrandColors.kickstakeRedDark]}
         style={styles.hero}
       >
         <View style={styles.heroContent}>
@@ -111,12 +120,12 @@ const styles = StyleSheet.create({
     width: 72,
     height: 72,
     borderRadius: 36,
-    backgroundColor: BrandColors.royalBlue + '33',
+    backgroundColor: BrandColors.kickstakeRed + '33',
     alignItems: 'center',
     justifyContent: 'center',
     marginBottom: 12,
     borderWidth: 2,
-    borderColor: BrandColors.royalBlue,
+    borderColor: BrandColors.kickstakeRed,
   },
   logoEmoji: { fontSize: 34 },
   logoText: { color: '#FFFFFF', fontSize: 24, fontWeight: '900', letterSpacing: 2 },

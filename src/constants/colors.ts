@@ -1,7 +1,7 @@
 /**
  * Design System — Color Palette
  *
- * Primary brand colors: Royal Blue, Dark Navy, Black, White, Gold, Green
+ * Primary brand colors: KickStake Red, Deep Black, White, Gold, Green
  * Full light/dark mode palette for a premium gaming UI.
  */
 
@@ -25,18 +25,18 @@ export const NEUTRAL = {
 
 // ─── Brand Colors ─────────────────────────────────────────────
 
-export const ROYAL_BLUE = {
-  50: '#F0F0FF',
-  100: '#E0E0FF',
-  200: '#C7C7FF',
-  300: '#A8A8FF',
-  400: '#8585FF',
-  500: '#6366F1',
-  600: '#4F46E5',
-  700: '#4338CA',
-  800: '#3730A3',
-  900: '#312E81',
-  950: '#302E78',
+export const KICKSTAKE_RED = {
+  50: '#FEF2F2',
+  100: '#FEE2E2',
+  200: '#FECACA',
+  300: '#FCA5A5',
+  400: '#F87171',
+  500: '#EF4444',
+  600: '#DC2626',
+  700: '#B91C1C',
+  800: '#991B1B',
+  900: '#7F1D1D',
+  950: '#450A0A',
 } as const;
 
 export const DARK_NAVY = {
@@ -159,10 +159,10 @@ export const colors: ColorTokens = {
     text: '#0F172A',
     textSecondary: '#475569',
     textTertiary: '#94A3B8',
-    primary: DARK_NAVY[700],
-    primaryHover: DARK_NAVY[800],
-    primaryPressed: DARK_NAVY[900],
-    accent: ROYAL_BLUE[600],
+    primary: KICKSTAKE_RED[600],
+    primaryHover: KICKSTAKE_RED[700],
+    primaryPressed: KICKSTAKE_RED[800],
+    accent: KICKSTAKE_RED[500],
     gold: GOLD[500],
     green: GREEN[500],
     red: RED[500],
@@ -173,27 +173,27 @@ export const colors: ColorTokens = {
     glass: 'rgba(255, 255, 255, 0.7)',
   },
   dark: {
-    background: '#0F172A',
-    backgroundSecondary: '#111827',
-    surface: '#1E293B',
-    surfaceSecondary: '#334155',
-    border: '#334155',
-    borderStrong: '#475569',
-    text: '#F8FAFC',
-    textSecondary: '#CBD5E1',
-    textTertiary: '#94A3B8',
-    primary: '#6366F1',
-    primaryHover: ROYAL_BLUE[500],
-    primaryPressed: ROYAL_BLUE[400],
-    accent: ROYAL_BLUE[500],
+    background: '#0A0A0C',
+    backgroundSecondary: '#0F0F12',
+    surface: '#141418',
+    surfaceSecondary: '#1A1A20',
+    border: '#1F1F28',
+    borderStrong: '#2A2A35',
+    text: '#FFFFFF',
+    textSecondary: '#9CA3AF',
+    textTertiary: '#6B7280',
+    primary: KICKSTAKE_RED[500],
+    primaryHover: KICKSTAKE_RED[400],
+    primaryPressed: KICKSTAKE_RED[600],
+    accent: KICKSTAKE_RED[400],
     gold: GOLD[400],
     green: GREEN[400],
     red: RED[400],
     success: GREEN[400],
     warning: GOLD[400],
     error: RED[400],
-    overlay: 'rgba(0, 0, 0, 0.7)',
-    glass: 'rgba(30, 41, 59, 0.5)',
+    overlay: 'rgba(0, 0, 0, 0.8)',
+    glass: 'rgba(20, 20, 24, 0.6)',
   },
 } as const;
 

@@ -18,17 +18,21 @@ import { duration, easing, springConfig } from '@/constants/animations';
 
 // ─── Brand colors (static palette, backward compatible) ───────
 export const BrandColors = {
-  royalBlue: colors.dark.primaryHover, // #6366F1
-  royalBlueLight: colors.dark.accent, // #8585FF-ish
-  navy: colors.dark.background, // #0F172A
-  navyLighter: colors.dark.surface, // #1E293B
+  kickstakeRed: colors.dark.primary, // #EF4444
+  kickstakeRedLight: colors.dark.primaryHover, // #F87171
+  kickstakeRedDark: colors.dark.primaryPressed, // #DC2626
+  black: '#0A0A0C',
+  surface: '#141418',
+  surfaceSecondary: '#1A1A20',
   gold: colors.light.gold, // #FFB300
+  goldLight: '#FFC835',
   green: colors.light.green, // #10B981
-  greenLight: colors.light.success, // #10B981
+  greenLight: '#34D399',
   red: colors.light.red, // #EF4444
+  redLight: '#F87171',
+  white: '#FFFFFF',
   gray: colors.light.textTertiary, // #94A3B8
   grayLight: colors.light.textSecondary, // #475569
-  black: '#000000',
 } as const;
 
 // ─── Semantic color object (backward compatible) ──────────────

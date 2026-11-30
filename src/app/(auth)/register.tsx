@@ -1,7 +1,7 @@
 /**
  * Register — create account with optional M-Pesa phone.
  */
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { Pressable, StyleSheet, Text, View } from 'react-native';
 import { useRouter } from 'expo-router';
 import { LinearGradient } from 'expo-linear-gradient';
@@ -19,6 +19,7 @@ export default function RegisterScreen() {
   const register = useAuthStore((s) => s.register);
   const isLoading = useAuthStore((s) => s.isLoading);
   const error = useAuthStore((s) => s.error);
+  const user = useAuthStore((s) => s.user);
 
   const [username, setUsername] = useState('');
   const [email, setEmail] = useState('');
@@ -26,15 +27,23 @@ export default function RegisterScreen() {
   const [password, setPassword] = useState('');
   const [showPass, setShowPass] = useState(false);
 
+  useEffect(() => {
+    if (user?.id) {
+      router.replace('/(tabs)/home' as never);
+    }
+  }, [user?.id, router]);
+
   const handleRegister = async () => {
-    const ok = await register({ username: username.trim(), email: email.trim(), password, phone: phone.trim() || undefined });
-    if (ok) router.replace('/(tabs)');
+    // Navigation is handled by the useEffect above that watches user?.id.
+    // This ensures the Zustand state update has propagated to all subscribers
+    // (including the tabs layout's route protection) before navigation.
+    await register({ username: username.trim(), email: email.trim(), password, phone: phone.trim() || undefined });
   };
 
   return (
     <Screen scroll>
       <LinearGradient
-        colors={[BrandColors.royalBlue, BrandColors.navy]}
+        colors={[BrandColors.kickstakeRed, BrandColors.kickstakeRedDark]}
         style={styles.hero}
       >
         <Text style={styles.heroEmoji}>🎮</Text>

@@ -12,6 +12,7 @@ import {
   StyleSheet,
   Pressable,
   GestureResponderEvent,
+  ColorValue,
 } from 'react-native';
 import Animated, {
   useAnimatedStyle,
@@ -33,7 +34,7 @@ export interface CardProps {
   padding?: CardPadding;
   shadow?: keyof typeof shadows;
   borderRadius?: number;
-  gradientColors?: string[];
+  gradientColors?: readonly [ColorValue, ColorValue, ...ColorValue[]];
   onPress?: (event: GestureResponderEvent) => void;
   pressable?: boolean;
   style?: ViewStyle;
