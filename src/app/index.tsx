@@ -76,8 +76,14 @@ export default function IndexScreen() {
 }
 
 const styles = StyleSheet.create({
-  wrap: { flex: 1, alignItems: 'center', justifyContent: 'center' },
-  content: { alignItems: 'center' },
+  wrap: { 
+    flex: 1, 
+    alignItems: 'center', 
+    justifyContent: 'center' 
+  },
+  content: { 
+    alignItems: 'center' 
+  },
   logoWrap: {
     width: 96,
     height: 96,
@@ -89,8 +95,21 @@ const styles = StyleSheet.create({
     borderWidth: 2,
     borderColor: BrandColors.kickstakeRed,
   },
-  logoEmoji: { fontSize: 44 },
-  logoText: { fontSize: 34, fontWeight: '900', letterSpacing: 1 },
-  tagline: { fontSize: 14, fontWeight: '600', marginTop: 8, letterSpacing: 0.5 },
-  loader: { marginTop: 32 },
+  logoEmoji: { 
+    fontSize: 44 
+  },
+  logoText: { 
+    fontSize: 34, 
+    fontWeight: '900', 
+    letterSpacing: 1 
+  },
+  tagline: { 
+    fontSize: 14, 
+    fontWeight: '600', 
+    marginTop: 8, 
+    letterSpacing: 0.5 
+  },
+  loader: { 
+    marginTop: 32 
+  },
 });

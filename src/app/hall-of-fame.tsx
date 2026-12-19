@@ -111,9 +111,19 @@ import { ScrollView } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
 
 const styles = StyleSheet.create({
-  controls: { marginBottom: 16 },
-  categoryRow: { flexDirection: 'row', flexWrap: 'wrap', gap: 6, marginBottom: 8 },
-  periodRow: { flexDirection: 'row', gap: 6 },
+  controls: { 
+    marginBottom: 16 
+  },
+  categoryRow: { 
+    flexDirection: 'row', 
+    flexWrap: 'wrap', 
+    gap: 6, 
+    marginBottom: 8 
+  },
+  periodRow: { 
+    flexDirection: 'row', 
+    gap: 6 
+  },
   row: {
     flexDirection: 'row',
     alignItems: 'center',
@@ -123,12 +133,39 @@ const styles = StyleSheet.create({
     borderWidth: 1,
     marginBottom: 8,
   },
-  rankBadge: { width: 28, height: 28, borderRadius: 14, alignItems: 'center', justifyContent: 'center' },
-  rankText: { fontWeight: '900', fontSize: 13 },
-  info: { flex: 1 },
-  name: { fontSize: 14, fontWeight: '800' },
-  category: { fontSize: 11, fontWeight: '600', marginTop: 2 },
-  right: { alignItems: 'flex-end' },
-  value: { fontSize: 16, fontWeight: '900' },
-  year: { fontSize: 11, fontWeight: '600', marginTop: 2 },
+  rankBadge: { 
+    width: 28, 
+    height: 28, 
+    borderRadius: 14, 
+    alignItems: 'center', 
+    justifyContent: 'center' 
+  },
+  rankText: { 
+    fontWeight: '900', 
+    fontSize: 13 
+  },
+  info: { 
+    flex: 1 
+  },
+  name: { 
+    fontSize: 14, 
+    fontWeight: '800' 
+  },
+  category: { 
+    fontSize: 11, 
+    fontWeight: '600',
+     marginTop: 2 
+    },
+  right: { 
+    alignItems: 'flex-end' 
+  },
+  value: { 
+    fontSize: 16, 
+    fontWeight: '900' 
+  },
+  year: { 
+    fontSize: 11, 
+    fontWeight: '600', 
+    marginTop: 2 
+  },
 });

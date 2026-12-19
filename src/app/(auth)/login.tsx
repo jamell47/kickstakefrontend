@@ -127,13 +127,38 @@ const styles = StyleSheet.create({
     borderWidth: 2,
     borderColor: BrandColors.kickstakeRed,
   },
-  logoEmoji: { fontSize: 34 },
-  logoText: { color: '#FFFFFF', fontSize: 24, fontWeight: '900', letterSpacing: 2 },
-  heroSubtitle: { color: 'rgba(255,255,255,0.65)', fontSize: 13.5, fontWeight: '600', marginTop: 6 },
-  form: { gap: 0, width: '100%' },
-  title: { fontSize: 26, fontWeight: '800', letterSpacing: -0.5 },
-  subtitle: { fontSize: 14, marginTop: 4, marginBottom: 20 },
-  spacer: { height: 14 },
+  logoEmoji: { 
+    fontSize: 34 
+  },
+  logoText: { 
+    color: '#FFFFFF', 
+    fontSize: 24, 
+    fontWeight: '900', 
+    letterSpacing: 2 
+  },
+  heroSubtitle: { 
+    color: 'rgba(255,255,255,0.65)', 
+    fontSize: 13.5, 
+    fontWeight: '600', 
+    marginTop: 6 
+  },
+  form: { 
+    gap: 0, 
+    width: '100%' 
+  },
+  title: { 
+    fontSize: 26, 
+    fontWeight: '800', 
+    letterSpacing: -0.5 
+  },
+  subtitle: { 
+    fontSize: 14, 
+    marginTop: 4, 
+    marginBottom: 20 
+  },
+  spacer: { 
+    height: 14 
+  },
   errorBox: {
     flexDirection: 'row',
     alignItems: 'center',
@@ -142,8 +167,19 @@ const styles = StyleSheet.create({
     borderRadius: Radius.md,
     marginBottom: 16,
   },
-  errorText: { fontSize: 13.5, fontWeight: '600', flex: 1 },
-  switchRow: { flexDirection: 'row', justifyContent: 'center', gap: 6, marginTop: 24 },
-  switchLink: { fontWeight: '700' },
+  errorText: { 
+    fontSize: 13.5, 
+    fontWeight: '600', 
+    flex: 1 
+  },
+  switchRow: { 
+    flexDirection: 'row', 
+    justifyContent: 'center', 
+    gap: 6, 
+    marginTop: 24 
+  },
+  switchLink: { 
+    fontWeight: '700' 
+  },
 });
 
