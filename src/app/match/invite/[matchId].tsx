@@ -286,8 +286,13 @@ const styles = StyleSheet.create({
     fontSize: 15,
     fontWeight: '800',
   },
-  section: { marginBottom: 24 },
-  sectionTitle: { fontSize: 18, fontWeight: '800', letterSpacing: -0.3, marginBottom: 4 },
+  section: { 
+    marginBottom: 24 
+  },
+  sectionTitle: { 
+    fontSize: 18, 
+    fontWeight: '800', 
+    letterSpacing: -0.3, marginBottom: 4 },
   sectionHint: { fontSize: 13, color: '#9CA3AF', lineHeight: 18 },
   spacer: { height: 12 },
   userList: { gap: 8, marginTop: 12 },
@@ -299,8 +304,13 @@ const styles = StyleSheet.create({
     borderRadius: Radius.lg,
     borderWidth: 1,
   },
-  userInfo: { flex: 1 },
-  userName: { fontSize: 15, fontWeight: '800' },
+  userInfo: { 
+    flex: 1 
+  },
+  userName: { 
+    fontSize: 15, 
+    
+    fontWeight: '800' },
   userMeta: { flexDirection: 'row', alignItems: 'center', gap: 8, marginTop: 4 },
   userRating: { fontSize: 12, fontWeight: '600' },
   inviteBtn: {
@@ -310,7 +320,10 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'center',
   },
-  inviteBtnText: { color: '#FFFFFF', fontSize: 12, fontWeight: '900' },
+  inviteBtnText: { 
+    color: '#FFFFFF', 
+    fontSize: 12, 
+    fontWeight: '900' },
   inviteCard: {
     flexDirection: 'row',
     alignItems: 'center',
@@ -320,7 +333,15 @@ const styles = StyleSheet.create({
     borderWidth: 1,
     marginBottom: 8,
   },
-  inviteInfo: { flex: 1 },
-  inviteTitle: { fontSize: 14, fontWeight: '700' },
-  inviteSub: { fontSize: 12, marginTop: 2 },
+  inviteInfo: { 
+    flex: 1 
+  },
+  inviteTitle: { 
+    fontSize: 14, 
+    fontWeight: '700' 
+  },
+  inviteSub: { 
+    fontSize: 12, 
+    marginTop: 2 
+  },
 });

@@ -189,8 +189,7 @@ export default function InvitationSentScreen() {
         />
       </View>
     </Screen>
-  );
-}
+  ); }
 
 const styles = StyleSheet.create({
   card: {
@@ -212,9 +211,19 @@ const styles = StyleSheet.create({
     gap: 14,
     marginBottom: 12,
   },
-  opponentInfo: { flex: 1 },
-  opponentName: { fontSize: 18, fontWeight: '800', letterSpacing: -0.3 },
-  opponentHandle: { fontSize: 14, fontWeight: '600', marginTop: 2 },
+  opponentInfo: { 
+    flex: 1 
+  },
+  opponentName: { 
+    fontSize: 18, 
+    fontWeight: '800', 
+    letterSpacing: -0.3 
+  },
+  opponentHandle: { 
+    fontSize: 14,
+     fontWeight: '600', 
+     marginTop: 2 
+    },
   divider: {
     height: 1,
     backgroundColor: 'rgba(255,255,255,0.06)',

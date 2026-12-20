@@ -612,7 +612,7 @@ export default function MatchReadyScreen() {
             style={styles.startButton}
           />
           <Text style={[styles.startBottomHint, { color: colors.textSecondary }]}>
-            Step 1: Press I'M READY. Step 2 (START MATCH) appears after both players are ready.
+            Step 1: Press IM READY. Step 2 (START MATCH) appears after both players are ready.
           </Text>
         </>
       ) : null}
@@ -622,10 +622,10 @@ export default function MatchReadyScreen() {
         <View style={[styles.waitingCard, { backgroundColor: BrandColors.green + '15', borderColor: BrandColors.green + '40' }]}>
           <Ionicons name="checkmark-circle" size={28} color={BrandColors.greenLight} />
           <Text style={[styles.waitingText, { color: colors.text, fontSize: 15 }]}>
-            ✓ YOU'RE READY
+            ✓ YOURE READY
           </Text>
           <Text style={[styles.waitingSubtext, { color: colors.textSecondary, textAlign: 'center' }]}>
-            Waiting for your opponent to press "I'M READY"...
+            Waiting for your opponent to press "IM READY"...
           </Text>
         </View>
       ) : null}
@@ -701,7 +701,7 @@ export default function MatchReadyScreen() {
               <View style={[styles.startWaitingCard, { backgroundColor: BrandColors.gold + '15', borderColor: BrandColors.gold + '40' }]}>
                 <Ionicons name="time-outline" size={28} color={BrandColors.gold} />
                 <Text style={[styles.startWaitingText, { color: colors.text, fontSize: 15 }]}>
-                  ✓ YOU'RE READY
+                  ✓ YOURE READY
                 </Text>
                 <Text style={[styles.startWaitingSubtext, { color: colors.textSecondary, textAlign: 'center' }]}>
                   Waiting for opponent to press START MATCH...
@@ -755,27 +755,113 @@ export default function MatchReadyScreen() {
 }
 
 const styles = StyleSheet.create({
-  hero: { borderRadius: Radius.xl, padding: 22, marginBottom: 16 },
-  heroTitle: { color: '#FFF', fontSize: 22, fontWeight: '900', letterSpacing: -0.5 },
-  heroSubtitle: { color: 'rgba(255,255,255,0.75)', fontSize: 13, marginTop: 6, lineHeight: 18 },
-  card: { borderRadius: Radius.lg, borderWidth: 1, padding: 16, marginBottom: 14 },
-  row: { flexDirection: 'row', alignItems: 'center', gap: 12 },
-  rowInfo: { flex: 1 },
-  rowLabel: { fontSize: 12, fontWeight: '600' },
-  rowValue: { fontSize: 16, fontWeight: '800', marginTop: 2 },
-  divider: { height: 1, backgroundColor: 'transparent', marginVertical: 14 },
-  stakeRow: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', paddingVertical: 2 },
-  stakeLabel: { fontSize: 13, fontWeight: '600' },
-  stakeValue: { fontSize: 16, fontWeight: '900' },
-  codeCard: { borderRadius: Radius.lg, borderWidth: 1, padding: 20, alignItems: 'center', marginBottom: 14 },
-  codeLabel: { fontSize: 12, fontWeight: '700', textTransform: 'uppercase', letterSpacing: 0.5 },
-  code: { fontSize: 34, fontWeight: '900', letterSpacing: 5, marginVertical: 10, fontVariant: ['tabular-nums'] },
-  codeActions: { flexDirection: 'row', gap: 10, alignSelf: 'stretch' },
-  codeBtn: { flex: 1 },
-  waitingText: { fontSize: 14, fontWeight: '600', textAlign: 'center' },
-  waitingSubtext: { fontSize: 12, marginTop: 4, textAlign: 'center' },
-  roomInputRow: { flexDirection: 'row', alignItems: 'center', marginTop: 12, gap: 10 },
-  readyRow: { flexDirection: 'row', gap: 10, marginBottom: 16 },
+  hero: { 
+    borderRadius: Radius.xl, 
+    padding: 22, 
+    marginBottom: 16 
+  },
+  heroTitle: { 
+    color: '#FFF', 
+    fontSize: 22, 
+    fontWeight: '900', 
+    letterSpacing: -0.5 
+  },
+  heroSubtitle: { 
+    color: 'rgba(255,255,255,0.75)', 
+    fontSize: 13, 
+    marginTop: 6, 
+    lineHeight: 18 
+  },
+  card: { 
+    borderRadius: Radius.lg, 
+    borderWidth: 1, 
+    padding: 16, 
+    marginBottom: 14 
+  },
+  row: { 
+    flexDirection: 'row', 
+    alignItems: 'center', 
+    gap: 12 
+  },
+  rowInfo: { 
+    flex: 1 
+  },
+  rowLabel: { 
+    fontSize: 12, 
+    fontWeight: '600' 
+  },
+  rowValue: { 
+    fontSize: 16, 
+    fontWeight: '800', 
+    marginTop: 2 
+  },
+  divider: { 
+    height: 1, 
+    backgroundColor: 'transparent', 
+    marginVertical: 14 
+  },
+  stakeRow: { 
+    flexDirection: 'row', 
+    justifyContent: 'space-between', 
+    alignItems: 'center', 
+    paddingVertical: 2 
+  },
+  stakeLabel: { 
+    fontSize: 13, 
+    fontWeight: '600' 
+  },
+  stakeValue: { 
+    fontSize: 16, 
+    fontWeight: '900' 
+  },
+  codeCard: { 
+    borderRadius: Radius.lg, 
+    borderWidth: 1, 
+    padding: 20, 
+    alignItems: 'center', 
+    marginBottom: 14 },
+  codeLabel: { 
+    fontSize: 12, 
+    fontWeight: '700', 
+    textTransform: 'uppercase', 
+    letterSpacing: 0.5 
+  },
+  code: { 
+    fontSize: 34, 
+    fontWeight: '900', 
+    letterSpacing: 5, 
+    marginVertical: 10, 
+    fontVariant: ['tabular-nums'] 
+  },
+  codeActions: { 
+    flexDirection: 'row', 
+    gap: 10, 
+    alignSelf: 'stretch' 
+  },
+  codeBtn: { 
+    flex: 1 
+  },
+  waitingText: { 
+    fontSize: 14, 
+    fontWeight: '600', 
+    textAlign: 'center' 
+  },
+  waitingSubtext: { 
+    fontSize: 12, 
+    marginTop: 4, 
+    textAlign: 'center' 
+  },
+  roomInputRow: { 
+    flexDirection: 'row', 
+    alignItems: 'center', 
+    marginTop: 12, 
+    gap: 10 
+  },
+  readyRow: { 
+    flexDirection: 'row', 
+    gap: 10, 
+    marginBottom: 16 
+  },
   readyPill: {
     flex: 1,
     flexDirection: 'row',
@@ -785,28 +871,126 @@ const styles = StyleSheet.create({
     paddingVertical: 12,
     borderRadius: Radius.lg,
   },
-  readyText: { fontSize: 13, fontWeight: '700' },
-  sectionTitle: { fontSize: 18, fontWeight: '800', letterSpacing: -0.3, marginBottom: 12 },
-  resultText: { fontSize: 16, fontWeight: '800', marginTop: 8 },
-  hint: { fontSize: 13, marginTop: 8, lineHeight: 18 },
-  winnerAmount: { fontSize: 14, fontWeight: '700', marginTop: 4 },
-  buttonRow: { flexDirection: 'row', gap: 10, marginBottom: 12 },
-  pendingCard: { borderRadius: Radius.lg, borderWidth: 1, padding: 16, marginBottom: 14 },
-  pendingText: { fontSize: 13, fontWeight: '600', textAlign: 'center' },
-  waitingCard: { borderRadius: Radius.lg, borderWidth: 1, padding: 16, marginBottom: 14, alignItems: 'center', gap: 8 },
-  errorCard: { borderRadius: Radius.lg, borderWidth: 1, padding: 12, marginBottom: 14, flexDirection: 'row', alignItems: 'center', gap: 8 },
-  errorText: { fontSize: 13, fontWeight: '600', flex: 1 },
+  readyText: { 
+    fontSize: 13, 
+    fontWeight: '700' 
+  },
+  sectionTitle: { 
+    fontSize: 18, 
+    fontWeight: '800', 
+    letterSpacing: -0.3, 
+    marginBottom: 12 
+  },
+  resultText: { 
+    fontSize: 16, 
+    fontWeight: '800', 
+    marginTop: 8 
+  },
+  hint: { 
+    fontSize: 13, 
+    marginTop: 8, 
+    lineHeight: 18 
+  },
+  winnerAmount: { 
+    fontSize: 14, 
+    fontWeight: '700', 
+    marginTop: 4 
+  },
+  buttonRow: { 
+    flexDirection: 'row', 
+    gap: 10, 
+    marginBottom: 12 
+  },
+  pendingCard: { 
+    borderRadius: Radius.lg, 
+    borderWidth: 1, 
+    padding: 16, 
+    marginBottom: 14 
+  },
+  pendingText: { 
+    fontSize: 13, 
+    fontWeight: '600', 
+    textAlign: 'center' 
+  },
+  waitingCard: { 
+    borderRadius: Radius.lg, 
+    borderWidth: 1, 
+    padding: 16, 
+    marginBottom: 14, 
+    alignItems: 'center', 
+    gap: 8 
+  },
+  errorCard: { 
+    borderRadius: Radius.lg, 
+    borderWidth: 1, 
+    padding: 12, 
+    marginBottom: 14, 
+    flexDirection: 'row', 
+    alignItems: 'center', 
+    gap: 8 
+  },
+  errorText: { 
+    fontSize: 13, 
+    fontWeight: '600', 
+    flex: 1 
+  },
   // START MATCH UI styles
-  startSection: { marginBottom: 16 },
-  startHero: { borderRadius: Radius.xl, padding: 22, marginBottom: 16, alignItems: 'center' },
-  startHeroTitle: { color: '#FFF', fontSize: 20, fontWeight: '900', letterSpacing: 1 },
-  startHeroSubtitle: { color: 'rgba(255,255,255,0.75)', fontSize: 13, marginTop: 6 },
-  startPlayersRow: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', marginBottom: 16 },
-  startPlayerCard: { flex: 1, borderRadius: Radius.lg, borderWidth: 1, padding: 16, alignItems: 'center', gap: 8 },
-  startPlayerName: { fontSize: 14, fontWeight: '800', textAlign: 'center' },
-  startVsText: { fontSize: 18, fontWeight: '900', marginHorizontal: 12 },
-  startBadge: { flexDirection: 'row', alignItems: 'center', gap: 4, paddingHorizontal: 10, paddingVertical: 6, borderRadius: Radius.md },
-  startBadgeText: { fontSize: 11, fontWeight: '800' },
+  startSection: { 
+    marginBottom: 16 
+  },
+  startHero: { 
+    borderRadius: Radius.xl, 
+    padding: 22, 
+    marginBottom: 16, 
+    alignItems: 'center' 
+  },
+  startHeroTitle: { 
+    color: '#FFF', 
+    fontSize: 20, 
+    fontWeight: '900', 
+    letterSpacing: 1 
+  },
+  startHeroSubtitle: { 
+    color: 'rgba(255,255,255,0.75)', 
+    fontSize: 13, 
+    marginTop: 6 
+  },
+  startPlayersRow: { 
+    flexDirection: 'row', 
+    alignItems: 'center', 
+    justifyContent: 'space-between', 
+    marginBottom: 16 
+  },
+  startPlayerCard: { 
+    flex: 1, 
+    borderRadius: Radius.lg, 
+    borderWidth: 1, 
+    padding: 16, 
+    alignItems: 'center', 
+    gap: 8 
+  },
+  startPlayerName: { 
+    fontSize: 14, 
+    fontWeight: '800', 
+    textAlign: 'center' 
+  },
+  startVsText: { 
+    fontSize: 18, 
+    fontWeight: '900', 
+    marginHorizontal: 12 
+  },
+  startBadge: { 
+    flexDirection: 'row', 
+    alignItems: 'center', 
+    gap: 4, 
+    paddingHorizontal: 10, 
+    paddingVertical: 6, 
+    borderRadius: Radius.md 
+  },
+  startBadgeText: { 
+    fontSize: 11, 
+    fontWeight: '800' 
+  },
   startInfoCard: { borderRadius: Radius.lg, borderWidth: 1, padding: 16, marginBottom: 16 },
   startInfoTitle: { fontSize: 16, fontWeight: '800', marginBottom: 6 },
   startInfoText: { fontSize: 13, lineHeight: 18 },
@@ -815,10 +999,37 @@ const styles = StyleSheet.create({
   startWaitingSubtext: { fontSize: 12 },
   startButton: { marginBottom: 12 },
   startBottomHint: { fontSize: 12, textAlign: 'center', fontWeight: '600' },
-  countdownOverlay: { alignItems: 'center', marginVertical: 20 },
-  countdownCard: { borderRadius: Radius.xl, padding: 40, alignItems: 'center', minWidth: 200 },
-  countdownLabel: { color: 'rgba(255,255,255,0.7)', fontSize: 14, fontWeight: '800', letterSpacing: 2 },
-  countdownNumber: { color: '#FFF', fontSize: 72, fontWeight: '900', marginVertical: 10 },
-  countdownText: { color: 'rgba(255,255,255,0.7)', fontSize: 14, fontWeight: '600' },
-  matchStartedText: { color: '#FFF', fontSize: 24, fontWeight: '900', marginTop: 16 },
+  countdownOverlay: { 
+    alignItems: 'center', 
+    marginVertical: 20 
+  },
+  countdownCard: { 
+    borderRadius: Radius.xl, 
+    padding: 40, 
+    alignItems: 'center', 
+    minWidth: 200 
+  },
+  countdownLabel: { 
+    color: 'rgba(255,255,255,0.7)', 
+    fontSize: 14, 
+    fontWeight: '800', 
+    letterSpacing: 2 
+  },
+  countdownNumber: { 
+    color: '#FFF', 
+    fontSize: 72, 
+    fontWeight: '900', 
+    marginVertical: 10 
+  },
+  countdownText: { 
+    color: 'rgba(255,255,255,0.7)', 
+    fontSize: 14, 
+    fontWeight: '600' 
+  },
+  matchStartedText: { 
+    color: '#FFF', 
+    fontSize: 24, 
+    fontWeight: '900',
+     marginTop: 16 
+    },
 });

@@ -113,7 +113,10 @@ const styles = StyleSheet.create({
     shadowColor: '#000',
     shadowOpacity: 0.4,
     shadowRadius: 20,
-    shadowOffset: { width: 0, height: -4 },
+    shadowOffset: { 
+      width: 0, 
+      height: -4 
+    },
   },
   iconWrap: {
     alignItems: 'center',

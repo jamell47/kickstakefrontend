@@ -242,12 +242,36 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     marginBottom: 16,
   },
-  brandBlock: { flex: 1, paddingRight: 12 },
-  brandName: { color: '#FFFFFF', fontSize: 20, fontWeight: '900', letterSpacing: 1 },
-  brandTagline: { color: 'rgba(255,255,255,0.6)', fontSize: 11, fontWeight: '700', letterSpacing: 2, marginTop: 2 },
-  welcomeSection: { marginBottom: 16 },
-  welcomeGreeting: { fontSize: 14, fontWeight: '600' },
-  welcomeTagline: { fontSize: 16, fontWeight: '800', marginTop: 2, letterSpacing: -0.3 },
+  brandBlock: { 
+    flex: 1, 
+    paddingRight: 12 
+  },
+  brandName: { 
+    color: '#FFFFFF', 
+    fontSize: 20, 
+    fontWeight: '900', 
+    letterSpacing: 1 
+  },
+  brandTagline: { 
+    color: 'rgba(255,255,255,0.6)', 
+    fontSize: 11, 
+    fontWeight: '700', 
+    letterSpacing: 2, 
+    marginTop: 2 
+  },
+  welcomeSection: { 
+    marginBottom: 16 
+  },
+  welcomeGreeting: { 
+    fontSize: 14, 
+    fontWeight: '600' 
+  },
+  welcomeTagline: { 
+    fontSize: 16, 
+    fontWeight: '800', 
+    marginTop: 2, 
+    letterSpacing: -0.3 
+  },
 
   walletCard: {
     borderRadius: Radius.xl,
@@ -260,9 +284,22 @@ const styles = StyleSheet.create({
     justifyContent: 'space-between',
     alignItems: 'center',
   },
-  walletLabel: { fontSize: 11, fontWeight: '700', letterSpacing: 1.2, textTransform: 'uppercase' },
-  eyeButton: { padding: 4, borderRadius: 12 },
-  walletBalance: { fontSize: 36, fontWeight: '900', letterSpacing: -1, marginTop: 8 },
+  walletLabel: { 
+    fontSize: 11, 
+    fontWeight: '700', 
+    letterSpacing: 1.2, 
+    textTransform: 'uppercase' 
+  },
+  eyeButton: { 
+    padding: 4, 
+    borderRadius: 12 
+  },
+  walletBalance: { 
+    fontSize: 36, 
+    fontWeight: '900', 
+    letterSpacing: -1, 
+    marginTop: 8 
+  },
   walletActions: {
     flexDirection: 'row',
     gap: 10,
@@ -276,8 +313,11 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'center',
   },
-  walletBtnText: { fontSize: 13, fontWeight: '800', letterSpacing: 0.5 },
-
+  walletBtnText: { 
+    fontSize: 13, 
+    fontWeight: '800', 
+    letterSpacing: 0.5 
+  },
   createCard: {
     borderRadius: Radius.xl,
     padding: 20,
@@ -287,9 +327,22 @@ const styles = StyleSheet.create({
     marginBottom: 16,
     overflow: 'hidden',
   },
-  createTextBlock: { flex: 1, paddingRight: 12 },
-  createTitle: { color: '#FFFFFF', fontSize: 16, fontWeight: '900', letterSpacing: 0.5 },
-  createSubtitle: { color: 'rgba(255,255,255,0.8)', fontSize: 13, marginTop: 4, lineHeight: 18 },
+  createTextBlock: { 
+    flex: 1, 
+    paddingRight: 12 
+  },
+  createTitle: { 
+    color: '#FFFFFF', 
+    fontSize: 16, 
+    fontWeight: '900', 
+    letterSpacing: 0.5 
+  },
+  createSubtitle: { 
+    color: 'rgba(255,255,255,0.8)', 
+    fontSize: 13, 
+    marginTop: 4, 
+    lineHeight: 18 
+  },
   createBtn: {
     flexDirection: 'row',
     alignItems: 'center',
@@ -299,7 +352,12 @@ const styles = StyleSheet.create({
     paddingVertical: 12,
     borderRadius: Radius.lg,
   },
-  createBtnText: { color: BrandColors.black, fontSize: 13, fontWeight: '900', letterSpacing: 0.3 },
+  createBtnText: { 
+    color: BrandColors.black, 
+    fontSize: 13, 
+    fontWeight: '900', 
+    letterSpacing: 0.3 
+  },
 
   statsRow: {
     flexDirection: 'row',
@@ -313,8 +371,17 @@ const styles = StyleSheet.create({
     padding: 14,
     alignItems: 'center',
   },
-  statLabel: { fontSize: 10, fontWeight: '700', letterSpacing: 1, textTransform: 'uppercase' },
-  statValue: { fontSize: 20, fontWeight: '900', marginTop: 4 },
+  statLabel: { 
+    fontSize: 10, 
+    fontWeight: '700', 
+    letterSpacing: 1, 
+    textTransform: 'uppercase' 
+  },
+  statValue: { 
+    fontSize: 20, 
+    fontWeight: '900', 
+    marginTop: 4 
+  },
 
   sectionHeader: {
     flexDirection: 'row',
@@ -322,10 +389,19 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     marginBottom: 12,
   },
-  sectionTitle: { fontSize: 14, fontWeight: '800', letterSpacing: 0.8 },
-  seeAll: { fontSize: 14, fontWeight: '700' },
+  sectionTitle: { 
+    fontSize: 14, 
+    fontWeight: '800', 
+    letterSpacing: 0.8 
+  },
+  seeAll: { 
+    fontSize: 14, 
+    fontWeight: '700' 
+  },
 
-  matchesList: { marginBottom: 24 },
+  matchesList: { 
+    marginBottom: 24 
+  },
 
   inviteCard: {
     borderRadius: Radius.xl,
@@ -336,9 +412,20 @@ const styles = StyleSheet.create({
     justifyContent: 'space-between',
     marginBottom: 24,
   },
-  inviteTextBlock: { flex: 1, paddingRight: 12 },
-  inviteTitle: { fontSize: 14, fontWeight: '800', letterSpacing: 0.5 },
-  inviteSubtitle: { fontSize: 13, marginTop: 4, lineHeight: 18 },
+  inviteTextBlock: { 
+    flex: 1, 
+    paddingRight: 12 
+  },
+  inviteTitle: { 
+    fontSize: 14, 
+    fontWeight: '800', 
+    letterSpacing: 0.5 
+  },
+  inviteSubtitle: { 
+    fontSize: 13, 
+    marginTop: 4, 
+    lineHeight: 18 
+},
   inviteBtn: {
     flexDirection: 'row',
     alignItems: 'center',
@@ -348,5 +435,9 @@ const styles = StyleSheet.create({
     borderRadius: Radius.lg,
     borderWidth: 1,
   },
-  inviteBtnText: { fontSize: 12, fontWeight: '800', letterSpacing: 0.3 },
+  inviteBtnText: { 
+    fontSize: 12, 
+    fontWeight: '800', 
+    letterSpacing: 0.3 
+  },
 });

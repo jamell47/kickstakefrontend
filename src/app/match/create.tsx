@@ -195,21 +195,57 @@ export default function CreateMatchScreen() {
 }
 
 const styles = StyleSheet.create({
-  label: { fontSize: 13, fontWeight: '700', marginBottom: 8, marginLeft: 2, textTransform: 'uppercase' },
-  spacer: { height: 18 },
-  chipWrap: { flexDirection: 'row', gap: 8, flexWrap: 'wrap' },
-  quickRow: { flexDirection: 'row', gap: 8, flexWrap: 'wrap', marginTop: 12 },
+  label: { 
+    fontSize: 13, 
+    fontWeight: '700', 
+    marginBottom: 8, 
+    marginLeft: 2, 
+    textTransform: 'uppercase' 
+  },
+  spacer: { 
+    height: 18 
+  },
+  chipWrap: { 
+    flexDirection: 'row', 
+    gap: 8, 
+    flexWrap: 'wrap' 
+  },
+  quickRow: { 
+    flexDirection: 'row', 
+    gap: 8,
+     flexWrap: 'wrap', 
+     marginTop: 12 },
   breakdownCard: {
     borderRadius: Radius.xl,
     borderWidth: 1,
     padding: 18,
     marginBottom: 16,
   },
-  breakdownTitle: { fontSize: 15, fontWeight: '800', marginBottom: 12 },
-  breakdownRow: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', marginBottom: 8 },
-  breakdownTotal: { borderTopWidth: 1, paddingTop: 10, marginTop: 4, marginBottom: 0 },
-  breakdownLabel: { fontSize: 13, fontWeight: '600' },
-  breakdownValue: { fontSize: 14, fontWeight: '800' },
+  breakdownTitle: { 
+    fontSize: 15, 
+    fontWeight: '800', 
+    marginBottom: 12 
+  },
+  breakdownRow: { 
+    flexDirection: 'row', 
+    justifyContent: 'space-between', 
+    alignItems: 'center', 
+    marginBottom: 8 
+  },
+  breakdownTotal: { 
+    borderTopWidth: 1, 
+    paddingTop: 10, 
+    marginTop: 4, 
+    marginBottom: 0 
+  },
+  breakdownLabel: { 
+    fontSize: 13, 
+    fontWeight: '600' 
+  },
+  breakdownValue: { 
+    fontSize: 14, 
+    fontWeight: '800' 
+  },
   errorBox: {
     flexDirection: 'row',
     alignItems: 'center',
@@ -218,6 +254,15 @@ const styles = StyleSheet.create({
     borderRadius: Radius.md,
     marginBottom: 16,
   },
-  errorText: { fontSize: 13.5, fontWeight: '600', flex: 1 },
-  feeNote: { fontSize: 12, textAlign: 'center', marginTop: 16, lineHeight: 18 },
+  errorText: { 
+    fontSize: 13.5, 
+    fontWeight: '600', 
+    flex: 1 
+  },
+  feeNote: { 
+    fontSize: 12, 
+    textAlign: 'center', 
+    marginTop: 16, 
+    lineHeight: 18 
+  },
 });

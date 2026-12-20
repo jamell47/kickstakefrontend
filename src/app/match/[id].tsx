@@ -706,7 +706,12 @@ const status = STATUS_LABEL[match.status] ?? { label: match.status, tone: 'blue'
 
 const styles = StyleSheet.create({
   hero: { borderRadius: 20, padding: 22, marginBottom: 16 },
+
+
+
+
   heroBadges: { flexDirection: 'row', gap: 6, flexWrap: 'wrap', marginBottom: 12 },
+  
   heroTitle: { color: '#FFF', fontSize: 26, fontWeight: '900', letterSpacing: -0.6, marginBottom: 14 },
   vsRow: {
     flexDirection: 'row',
